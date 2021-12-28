@@ -1,0 +1,43 @@
+
+DL_ecom_Transaction_ThankYouPage# 
+Пуш успешного заказа
+
+`<script>
+
+function mainTagFunction() {
+    transactionID = parseInt(document.querySelector("#container > div.center > div > div.cart-table > p:nth-child(2) > span").innerText);
+  	revenueLS = (localStorage.revenue);
+	product =  JSON.parse(localStorage.cart);
+    revenue = parseInt(revenueLS.replace(/ /gi,""));   
+	dataLayer.push({
+		'event': 'newEcommerce',
+		'event_id': 'a-n02-e10',
+		'ecommerce_funnel':'Покупка через корзину',
+		'ecommerce_step':'transaction',
+		'ecommerce_param':transactionID,
+		'ecommerce': {
+			'purchase': {
+				'actionField': {'id': transactionID,                   	
+					'revenue': revenue,  
+                    'affiliation': 'adventum-demo',
+					'shipping': 0
+					}, 
+				'products': product
+			}
+		}
+	})
+};
+
+function TransactionIDDownload() {
+           if (document.querySelector("#container > div.center > div > div.cart-table > p:nth-child(2) > span")!= null)  mainTagFunction(); 
+           else {
+                setTimeout(mainTagFunction, 500);
+            }
+        }
+   
+TransactionIDDownload();
+
+</script>
+
+`
+
